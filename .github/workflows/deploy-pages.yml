@@ -26,6 +26,8 @@ jobs:
           node-version: 20
       - name: Build and validate
         run: npm run test
+      - name: Serve the page at the project root
+        run: cp -r dist/STL/. dist/
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
