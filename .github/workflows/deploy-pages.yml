@@ -26,8 +26,21 @@ jobs:
           node-version: 20
       - name: Build and validate
         run: npm run test
-      - name: Serve the page at the project root
-        run: cp -r dist/STL/. dist/
+      - name: Redirect the project root to the official page
+        run: |
+          cat > dist/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <title>Shuffle Timeline</title>
+          <meta http-equiv="refresh" content="0; url=https://jumpstyle.com.br/STL/">
+          <link rel="canonical" href="https://jumpstyle.com.br/STL/">
+          <script>location.replace('https://jumpstyle.com.br/STL/' + location.search + location.hash)</script>
+          </head>
+          <body><a href="https://jumpstyle.com.br/STL/">Shuffle Timeline</a></body>
+          </html>
+          HTML
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
